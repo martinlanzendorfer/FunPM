@@ -2,7 +2,7 @@ function obj = convertWeightsMeaning( obj, newWeightsMeaning )
 % Updates obj.Params using newWeightsMeaning.
 % Note: the functional behaviour of PM should remain the same.
 
-%TODO CHECK: Note: 
+% Note: 
 %   to compute 'volumetric', Params.neff is important,
 %   to interpret 'relative flux', Params.referenceK is important,
 %   to work with 'relative flux', Params.tau is important.
@@ -88,7 +88,7 @@ switch obj.WeightsMeaning
     case 'relative flux'
 
         wRelFluxVec = wVec;
-        %TODO: check this:
+        %If in doubt, check this:
         %assert( isapprox( sum(wVec), 1, RelativeTolerance=0.1 ),...
         %    'Given relative flux weights should sum to 1.');
 

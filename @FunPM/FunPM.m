@@ -35,15 +35,6 @@ classdef (Abstract) FunPM
         % Defines default init. values and lower/upper constraints of DOFs.
         %(Later: no problem to include Ax <= b constraints as well.)        
 
-        %TODO [timesN,hGradsN] = test_computeFlux(obj,N,hGradRange)
-        % Runs computeFlux() and reports times.
-        % TODO: make flexible (hgrads, fluids)
-        % TODO: define a universal set of experiments (hgrads, fluids)
-        % TODO: merge with plot function?
-
-        %TODO [TODO] = plotComputedFluxes(varargin)
-        % Plots a curve of fluxes (or apparent conductivities).
-
     end
 
     methods
@@ -70,7 +61,6 @@ classdef (Abstract) FunPM
         %TODO: Add tests and examples with plots.
     end
 
-    %TODO: move to fluids?
     methods
         function pGrad = convertHtoP(obj,hGrad)
             pGrad = obj.constGRho * hGrad;

@@ -30,7 +30,6 @@ N = height( data ); assert(N>0);
 
 switch options.residualType
     case {...
-            ...'test',... %TODO add a test for the original methods.
             'simple relative','simple relative, given porosity',...
             'ANA','ANA, given porosity'...
             }
@@ -57,7 +56,6 @@ end
 % (In fact, for correct referenceK this should be equivalent.)
 if strcmp( options.residualType(1:3), 'ANA' )
     assert(strcmp( obj.WeightsMeaning, 'relative flux' ));
-    %TODO: or the weights can be recomputed
     residual(N) = 1. - sum( obj.Params.weights );
     residual(N) = SUM_WEIGHTS_WEIGHT * residual(N);
 end

@@ -41,12 +41,11 @@ M = length( rVec );
 % Note: They are mathematically equivalent and can be transformed
 % one-to-another using convertWeightsMeaning().
 switch obj.WeightsMeaning
-% TODO: copy notation from CB_flux_fluidno.m() and from the paper.
+% Note: notation may be different than in any corresponding publications.
     case 'counting'
         % An intuitive 'counting' formulation:
         % Capillary tubes are counted per unit (macroscopic) cross-section.
         % Total flux is the sum of discharges of all tubes.
-        %TODO:
         %   v = sum_j(  Q(R_j) * wCount_j  )
         % where
         %   Q(R_j) = volumetric discharge of single capillary

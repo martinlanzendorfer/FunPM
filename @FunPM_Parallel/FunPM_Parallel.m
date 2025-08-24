@@ -2,18 +2,12 @@
 % Subclass of functional Porous Medium (FunPM) framework.
 % Defines Parallel capillaries (_Parallel) model of the medium.
 %
-% Basic parametrization is defined here:
-%TODO ... flux = sum ...
-%
-%TODO  Above that, additional parametrization is defined in DOFs ...
-%
 
 classdef FunPM_Parallel < FunPM
 
     properties (Constant)  % Prepared for later generalization of the code.
         ModelClass = 'parallel capillaries' 
             % This subclass.
-            %TODO flux = sum ...
         Model = 'uniform cylindrical'; % Each capillary has one radius (R).
         TortuosityModel= 'uniform'; % All capillaries has the same tortuosity (tau).
     end    
@@ -87,32 +81,6 @@ classdef FunPM_Parallel < FunPM
                 end
             end
         end
-            %     p.WeightsMeaning = {mustBeText,mustBeMember(p1.WeightsMeaning,{...
-            %         'counting',...
-            %         'volumetric',...
-            %         'relative volumetric',...
-            %         'relative flux'...
-            %         })} = 'volumetric'
-            %     Params.tau {mustBePositiveScalarOrNaN} = NaN
-            %     Params.neff {mustBePositiveScalarOrNaN} = NaN
-            %     Params.radii {mustBeVectorOrEmpty} = []
-            %     Params.weights {mustBeVectorOrEmpty} = []
-            %     Params.referenceFluid Fluid = Fluid('water at T',20)
-            %     Params.referenceK {mustBePositiveScalarOrNaN} = NaN
-            %     p3.DOFsModel {mustBeText,mustBeMember(p3.DOFsModel,{...
-            %         'weights','ANA-1',...
-            %         'radii','ANA-2',...
-            %         'outer radii, inner weights','ANA-4',...
-            %         })} = 'weights'
-            %     DOFsParams.outerWeights {mustBeVectorOrEmpty} = []
-            %     DOFsParams.M {mustBePositiveIntegerOrNaN} = NaN
-            % end
-            % obj.WeightsMeaning = p1.WeightsMeaning;
-            % obj.Params = Params;
-            % obj.DOFsModel = p3.DOFsModel;
-            % obj.DOFsParams = DOFsParams;
-
-                
 
         % Methods in separate files:
 
@@ -145,16 +113,6 @@ classdef FunPM_Parallel < FunPM
         % Finds the DOFs that best fits the data.
         % Given in @FunPM.
 
-        %TODO [timesN,hGradsN] = test_computeFlux(obj,N,hGradRange)
-        %     % Runs computeFlux() and reports times.
-        %     % TODO: make flexible (hgrads, fluids)
-        %     % TODO: define a universal set of experiments (hgrads, fluids)
-        %     % TODO: merge with plot function?
-        % 
-        
-        %TODO [TODO] = plotComputedFluxes(obj,varargin)
-        %     % Plots a curve of fluxes (or apparent conductivities).
-
     end
 
     methods (Static)
@@ -168,32 +126,12 @@ assert( isnumeric(x), 'Input must be a number.');
 assert( isscalar(x), 'Input must be a scalar.');
 end
 
-% function mustBePositiveScalarOrNaN(x)
-% if ~isnan(x)
-%    mustBePositiveScalar(x);
-% end
-% end
-
-% function mustBePositiveIntegerOrNaN(x)
-% if ~isnan(x)
-%     assert( isinteger(x), 'Input must be an integer.'); 
-%     assert( x>0, 'Input must be positive.');
-% end
-% end
-
 function mustBeNonnegativeVector(x)
 assert( isvector(x), 'Input must be a vector.');
 assert( all( x >= 0 ), 'Input must be nonnegative.');
 end
 
-% function mustBeVectorOrEmpty(x)
-% if ~isempty(x)
-%     assert( isvector(x), 'Input must be a vector.');
-% end
-% end
-
 function mustBePositiveIncreasingVector(x)
-%assert( isvector(x) && length(x)>1, 'Input must be a vector len>1.');
 assert( isvector(x), 'Input must be a vector.');
 
 assert( isnumeric(x) && all( x>0 ), 'Input must be positive.');

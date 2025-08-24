@@ -85,7 +85,6 @@ end
 
 %% Basic tests:
 function mustBePositiveIncreasingVector(x)
-    %assert( isvector(x) && length(x)>1, 'Input must be a vector len>1.');
     assert( isvector(x), 'Input must be a vector.');
 
     assert( isnumeric(x) && all( x>0 ), 'Input must be positive.');

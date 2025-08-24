@@ -93,6 +93,4 @@ assert( ismember( 'hTotalDiff', data.Properties.VariableNames ),...
     'Data table requires "hTotalDiff" column.');
 
 assert( isnumeric(data.Q) );
-%assert( sum( data.Q(1:end-1) < data.Q(2:end) )>0.8*height(data),...
-%    'Q values required increasing.'); % Q should be in general increasing
 end
